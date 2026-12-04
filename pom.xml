@@ -20,10 +20,10 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <main.java.package>io.tafypz</main.java.package>
     <junit.version>4.13.2</junit.version>
-    <keycloak.version>26.7.3</keycloak.version>
-    <lombok.version>1.18.38</lombok.version>
+    <keycloak.version>26.8.2</keycloak.version>
+    <lombok.version>1.18.48</lombok.version>
     <auto-service.version>1.1.1</auto-service.version>
-    <aws.sdk.version>2.42.4</aws.sdk.version>
+    <aws.sdk.version>2.59.16</aws.sdk.version>
     <ossrh.url>https://ossrh-staging-api.central.sonatype.com</ossrh.url>
   </properties>
 
@@ -33,7 +33,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.11.0</version>
+        <version>3.16.0</version>
         <configuration>
           <source>${java.version}</source>
           <target>${java.version}</target>
@@ -74,12 +74,12 @@
       <plugin> <!-- pretty up the code using google java standards `mvn fmt:format` -->
         <groupId>com.spotify.fmt</groupId>
         <artifactId>fmt-maven-plugin</artifactId>
-        <version>2.25</version>
+        <version>2.29</version>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.6.0</version>
+        <version>3.6.2</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -186,7 +186,7 @@
     <dependency>
       <groupId>jakarta.validation</groupId>
       <artifactId>jakarta.validation-api</artifactId>
-      <version>3.0.2</version>
+      <version>3.1.1</version>
       <scope>provided</scope>
     </dependency>
 
@@ -205,6 +205,25 @@
           <artifactId>netty-nio-client</artifactId>
         </exclusion>
         <exclusion>
+          <groupId>software.amazon.awssdk</groupId>
+          <artifactId>apache5-client</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>io.netty</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!-- Sync HTTP client for the SDK. Newer SDK versions default to apache5-client, which would
+         bundle Apache HttpClient 5 unrelocated; apache-client uses HttpClient 4, which Keycloak
+         already provides (and the shade filter leaves out of the jar). -->
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>apache-client</artifactId>
+      <version>${aws.sdk.version}</version>
+      <scope>runtime</scope>
+      <exclusions>
+        <exclusion>
           <groupId>io.netty</groupId>
           <artifactId>*</artifactId>
         </exclusion>
@@ -219,6 +238,10 @@
         <exclusion>
           <groupId>software.amazon.awssdk</groupId>
           <artifactId>netty-nio-client</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>software.amazon.awssdk</groupId>
+          <artifactId>apache5-client</artifactId>
         </exclusion>
         <exclusion>
           <groupId>io.netty</groupId>
@@ -237,6 +260,10 @@
           <artifactId>netty-nio-client</artifactId>
         </exclusion>
         <exclusion>
+          <groupId>software.amazon.awssdk</groupId>
+          <artifactId>apache5-client</artifactId>
+        </exclusion>
+        <exclusion>
           <groupId>io.netty</groupId>
           <artifactId>*</artifactId>
         </exclusion>
@@ -250,6 +277,10 @@
         <exclusion>
           <groupId>software.amazon.awssdk</groupId>
           <artifactId>netty-nio-client</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>software.amazon.awssdk</groupId>
+          <artifactId>apache5-client</artifactId>
         </exclusion>
         <exclusion>
           <groupId>io.netty</groupId>
